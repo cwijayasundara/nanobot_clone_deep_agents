@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nanobot"
+version = "0.1.0"
+description = "Personal AI assistant built on LangChain Deep Agents"
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents>=0.3.12",
+    "langchain-litellm>=0.2.3",
+    "langchain-mcp-adapters>=0.1.11",
+    "mcp>=1.0",
+    "httpx>=0.25.0",
+    "croniter>=2.0.0",
+    "rich>=13.0.0",
+    "prompt-toolkit>=3.0.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "readability-lxml>=0.8",
+    "python-telegram-bot>=22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+nanobot = "nanobot.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nanobot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
